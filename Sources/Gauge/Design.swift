@@ -61,29 +61,22 @@ struct ProviderMark: View {
     var provider: Provider
     var size: CGFloat = 44
     var body: some View {
-        Group {
-            if provider == .gemini {
-                Image(systemName: "sparkles").font(.system(size: size * 0.56, weight: .semibold))
-                    .foregroundStyle(Palette.provider(provider))
-            } else {
-                Image(nsImage: ProviderArtwork.image(for: provider))
-                    .resizable()
-                    .interpolation(.high)
-                    .scaledToFit()
-                    .frame(width: size * (provider == .claude ? 0.68 : 0.84), height: size * (provider == .claude ? 0.68 : 0.84))
-            }
-        }
-        .frame(width: size, height: size)
-        .background(Palette.provider(provider).opacity(0.1), in: RoundedRectangle(cornerRadius: size * 0.29))
-        .accessibilityLabel(provider.title)
+        let artSize = size * (provider == .claude ? 0.68 : 0.84)
+        Image(nsImage: ProviderArtwork.image(for: provider))
+            .resizable()
+            .interpolation(.high)
+            .scaledToFit()
+            .frame(width: artSize, height: artSize)
+            .frame(width: size, height: size)
+            .background(Palette.provider(provider).opacity(0.1), in: RoundedRectangle(cornerRadius: size * 0.29))
+            .accessibilityLabel(provider.title)
     }
 }
 
 private enum ProviderArtwork {
-    private static let images: [Provider: NSImage] = Dictionary(uniqueKeysWithValues: [Provider.claude, .codex].map { provider in
-        // CoreSVG misrenders the compact arc commands in the Codex SVG. Its PDF
-        // is generated from that same SVG with librsvg and retains vector paths.
-        let fileExtension = provider == .codex ? "pdf" : "svg"
+    private static let images: [Provider: NSImage] = Dictionary(uniqueKeysWithValues: Provider.allCases.map { provider in
+        // Use vector PDFs for artwork whose SVG arc commands CoreSVG can misrender.
+        let fileExtension = provider == .claude ? "svg" : "pdf"
         let url = Bundle.main.url(forResource: provider.rawValue, withExtension: fileExtension, subdirectory: "ProviderIcons")
             ?? Bundle.module.url(forResource: provider.rawValue, withExtension: fileExtension, subdirectory: "ProviderIcons")
         guard let url, let image = NSImage(contentsOf: url), image.isValid else {

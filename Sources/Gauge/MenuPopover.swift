@@ -24,13 +24,17 @@ struct MenuPopover: View {
                 HStack(spacing: 8) {
                     ForEach(Provider.allCases.filter { provider in store.accounts.contains { $0.provider == provider } }) { provider in
                         Button { store.pin(provider) } label: {
-                            HStack(spacing: 8) {
-                                ProviderMark(provider: provider, size: 25)
-                                Text(provider.title).font(.system(size: 14, weight: .semibold))
-                                Spacer(minLength: 4)
+                            HStack(spacing: 4) {
+                                ProviderMark(provider: provider, size: 22)
+                                Text(provider.title)
+                                    .font(.system(size: 14, weight: .semibold))
+                                    .lineLimit(1)
+                                    .fixedSize(horizontal: true, vertical: false)
+                                Spacer(minLength: 0)
                                 Image(systemName: store.pinnedProvider == provider ? "pin.fill" : "pin")
-                                    .font(.system(size: 13)).foregroundStyle(store.pinnedProvider == provider ? Palette.accent : Palette.secondary)
-                            }.padding(10).frame(maxWidth: .infinity)
+                                    .font(.system(size: 12)).frame(width: 12)
+                                    .foregroundStyle(store.pinnedProvider == provider ? Palette.accent : Palette.secondary)
+                            }.padding(.horizontal, 8).frame(maxWidth: .infinity).frame(height: 44)
                                 .background(.white, in: RoundedRectangle(cornerRadius: 10))
                                 .overlay(RoundedRectangle(cornerRadius: 10).stroke(store.pinnedProvider == provider ? Palette.accent : Palette.line, lineWidth: 1))
                         }.buttonStyle(.plain).help("\(provider.title) 모든 계정의 잔여 한도를 메뉴 막대에 고정")

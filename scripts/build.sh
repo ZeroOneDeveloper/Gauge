@@ -21,6 +21,8 @@ GAUGE_APP="$GAUGE_ROOT/dist/Gauge.app"
 /bin/cp "$GAUGE_ROOT/Sources/Gauge/Resources/ProviderIcons/claude.svg" "$GAUGE_APP/Contents/Resources/ProviderIcons/claude.svg"
 /bin/cp "$GAUGE_ROOT/Sources/Gauge/Resources/ProviderIcons/codex.svg" "$GAUGE_APP/Contents/Resources/ProviderIcons/codex.svg"
 /bin/cp "$GAUGE_ROOT/Sources/Gauge/Resources/ProviderIcons/codex.pdf" "$GAUGE_APP/Contents/Resources/ProviderIcons/codex.pdf"
+/bin/cp "$GAUGE_ROOT/Sources/Gauge/Resources/ProviderIcons/gemini.svg" "$GAUGE_APP/Contents/Resources/ProviderIcons/gemini.svg"
+/bin/cp "$GAUGE_ROOT/Sources/Gauge/Resources/ProviderIcons/gemini.pdf" "$GAUGE_APP/Contents/Resources/ProviderIcons/gemini.pdf"
 /usr/bin/swift "$GAUGE_ROOT/scripts/make-icon.swift" "$GAUGE_ROOT/.build/Gauge.iconset"
 /usr/bin/iconutil -c icns "$GAUGE_ROOT/.build/Gauge.iconset" -o "$GAUGE_APP/Contents/Resources/AppIcon.icns"
 # A stable signing identity lets Keychain keep the user's Always Allow decision

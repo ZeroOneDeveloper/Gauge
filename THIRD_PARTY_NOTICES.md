@@ -2,15 +2,17 @@
 
 ## Provider artwork — Lobe Icons
 
-The Claude and Codex SVGs in `Sources/Gauge/Resources/ProviderIcons/` come from
+The Claude, Codex, and Gemini SVGs in `Sources/Gauge/Resources/ProviderIcons/` come from
 [Lobe Icons](https://github.com/lobehub/lobe-icons). The bundled SVGs match
-`packages/static-svg/icons/claude-color.svg` and `codex-color.svg` upstream.
-`codex.pdf` is a vector conversion of the corresponding SVG for macOS rendering.
+`claude-color.svg`, `codex-color.svg`, and
+[`gemini-color.svg`](https://github.com/lobehub/lobe-icons/blob/fa2d80fa2b8c65f053b389ad05750090f62abeff/packages/static-svg/icons/gemini-color.svg)
+in `packages/static-svg/icons/`. The Codex and Gemini PDFs are vector
+conversions for macOS rendering.
 
 The artwork is distributed under the upstream MIT license reproduced below.
 Brand names and trademarks remain the property of their respective owners.
 Gauge is an independent project and is not affiliated with or endorsed by
-Anthropic, OpenAI, or LobeHub.
+Anthropic, OpenAI, Google, or LobeHub.
 
 ```text
 MIT License
